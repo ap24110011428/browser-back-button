@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 10        // Maximum number of actions
+#define TEXT_SIZE 50  // Size of each text input
+
+char stack[MAX][TEXT_SIZE];
+int top = -1;
+
+// Push operation
+void push(char text[]) {
+    if (top == MAX - 1) {
+        printf("Stack is full! Cannot add more actions.\n");
+        return;
+    }
+    top++;
+    strcpy(stack[top], text);
+    printf("Action saved: %s\n", text);
+}
+
+// Pop operation (Undo)
+void pop() {
+    if (top == -1) {
+        printf("No actions to undo.\n");
+        return;
+    }
+    printf("Undo: %s\n", stack[top]);
+    top--;
+}
+
+// Display current content
+void display() {
+    if (top == -1) {
+        printf("Editor empty.\n");
+        return;
+    }
+
+    printf("\n--- Current Editor Content ---\n");
+    for (int i = 0; i <= top; i++) {
+        printf("%s", stack[i]);
+    }
+    printf("\n--------------------------------\n");
+}
+
+int main() {
+    int choice;
+    char text[TEXT_SIZE];
+
+    while (1) {
+        printf("\n--- MENU ---\n");
+        printf("1. Add text\n");
+        printf("2. Undo last action\n");
+        printf("3. View content\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        getchar(); // To clear newline
+
+        switch (choice) {
+            case 1:
+                printf("Enter text: ");
+                fgets(text, TEXT_SIZE, stdin);
+                push(text);
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+}
